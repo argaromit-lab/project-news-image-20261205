@@ -1,0 +1,7 @@
+.env
+.makefun-kit/
+artifacts/
+out/
+node_modules/
+transcripts*.tar.gz
+*.log

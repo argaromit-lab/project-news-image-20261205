@@ -1,0 +1,50 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
+const require=createRequire(path.join(process.env.APPDATA,'npm','node_modules','news-render.cjs'));
+const {chromium}=require('playwright');
+const sharp=require('sharp');
+const output=process.argv[2]||'entry.png';
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--font-render-hinting=none']});
+const errors=[];
+try{
+  const page=await browser.newPage({viewport:{width:2048,height:2048},deviceScaleFactor:1});
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  page.on('requestfailed',r=>errors.push('Request failed: '+r.url()));
+  await page.goto(pathToFileURL(path.resolve('index.html')).href,{waitUntil:'networkidle'});
+  await page.evaluate(()=>document.fonts.ready);
+  const audit=await page.evaluate(()=>{
+     const text=[];const walker=document.createTreeWalker(document.querySelector('#artboard'),NodeFilter.SHOW_TEXT);let nodeNumber=0;
+       while(walker.nextNode()){
+        const node=walker.currentNode,el=node.parentElement,nodeId=nodeNumber++;if(!node.textContent.trim()||el.closest('script,style,title,.story-number,.callout,.brief-number,.calendar-number'))continue;
+       const range=document.createRange();range.selectNodeContents(node);const rs=[...range.getClientRects()];
+       for(const r of rs)if(r.width&&r.height)text.push({nodeId,text:node.textContent.trim(),x:r.x,y:r.y,right:r.right,bottom:r.bottom,font:parseFloat(getComputedStyle(el).fontSize),essential:el.matches('[data-essential]')||Boolean(el.closest('[data-essential]')),tag:el.tagName.toLowerCase(),className:el.className});
+    }
+    const clipped=text.filter(t=>t.x<0||t.y<0||t.right>2048.5||t.bottom>2048.5);
+     const overflows=[...document.querySelectorAll('.story,.story-body,.caption,.source,.brief,.brief-copy,.outlet,.reporting-key,.key-statuses,.map-note,.date-check,.publisher-key,.calendar,.map-panel,.map-legend,footer,header')].filter(el=>el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1).map(el=>({tag:el.className,story:el.dataset.storyId||el.closest('[data-story-id]')?.dataset.storyId,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
+      const overlaps=[];for(let i=0;i<text.length;i++)for(let j=i+1;j<text.length;j++){let a=text[i],b=text[j];if(a.nodeId===b.nodeId||((a.tag==='h1'&&b.className==='deck')||(b.tag==='h1'&&a.className==='deck')))continue;let dx=Math.min(a.right,b.right)-Math.max(a.x,b.x),dy=Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y);if(dx>2&&dy>2&&dx*dy/Math.min((a.right-a.x)*(a.bottom-a.y),(b.right-b.x)*(b.bottom-b.y))>.22)overlaps.push({a:a.text.slice(0,70),b:b.text.slice(0,70),aBox:{x:a.x,y:a.y,right:a.right,bottom:a.bottom},bBox:{x:b.x,y:b.y,right:b.right,bottom:b.bottom}});}
+    const svgs=[...document.querySelectorAll('svg')].map(el=>{let b=el.getBBox();return{width:b.width,height:b.height};});
+     const pinBoxes=[...document.querySelectorAll('.pin,.map-point,.map-dot,.feature-dot')].map(el=>({id:+(el.dataset.pinStoryId||el.dataset.mapStoryId),box:el.getBoundingClientRect().toJSON()}));
+      const map=document.querySelector('.worldmap, .mast-map, .map-panel svg');
+     const mapBox=map?map.getBoundingClientRect():{x:0,y:0,right:0,bottom:0};
+    const clippedPins=pinBoxes.filter(p=>p.box.x<mapBox.x-.5||p.box.y<mapBox.y-.5||p.box.right>mapBox.right+.5||p.box.bottom>mapBox.bottom+.5).map(p=>p.id);
+    const pinOverlaps=[];for(let i=0;i<pinBoxes.length;i++)for(let j=i+1;j<pinBoxes.length;j++){let a=pinBoxes[i],b=pinBoxes[j];if(Math.min(a.box.right,b.box.right)-Math.max(a.box.x,b.box.x)>1&&Math.min(a.box.bottom,b.box.bottom)-Math.max(a.box.y,b.box.y)>1)pinOverlaps.push([a.id,b.id]);}
+      const essentialText=text.filter(t=>t.essential);
+      const box=selector=>[...document.querySelectorAll(selector)].map(el=>({selector,story:el.dataset.storyId||null,box:el.getBoundingClientRect().toJSON(),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
+       const briefRows=[...document.querySelectorAll('.brief')].map(el=>{const copy=el.querySelector('.brief-copy'),source=el.querySelector('.outlet'),a=copy.getBoundingClientRect(),b=source.getBoundingClientRect();return{story:+el.dataset.storyId,headline:copy.textContent,source:source.textContent,column:Math.floor((+el.dataset.storyId-7)/10),top:el.getBoundingClientRect().top,sourceRight:b.right,sourceGap:b.left-a.right,headlineOverflow:copy.scrollWidth>copy.clientWidth+1,ellipsis:getComputedStyle(copy).textOverflow==='ellipsis',finalFontPx:parseFloat(getComputedStyle(copy).fontSize)/2};});
+       const featureHeadlines=[...document.querySelectorAll('.story h2')].map(el=>{const range=document.createRange();range.selectNodeContents(el);const lines=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0),caption=el.parentElement.querySelector('.caption').getBoundingClientRect();return{story:+el.closest('[data-story-id]').dataset.storyId,lines:lines.length,gapToCaption:caption.top-Math.max(...lines.map(r=>r.bottom))};});
+       const sourceLinks=[...document.querySelectorAll('a[data-source-id]')].map(el=>({story:+el.dataset.storyId,href:el.href,target:el.target,noopener:el.rel.includes('noopener'),tabbable:el.tabIndex===0}));
+       return {fontChecks:['500 36px Roboto','600 72px Roboto','500 36px BarlowCondensed','600 36px BarlowCondensed'].map(font=>({font,loaded:document.fonts.check(font)})),clipped,overflows,overlaps,briefRows,featureHeadlines,sourceLinks,clippedPins,pinOverlaps,mapMarkerCount:pinBoxes.length,svgCount:svgs.length,svgBoundsValid:svgs.every(b=>b.width>0&&b.height>0),textRuns:text.length,minFinalTextPx:Math.min(...text.map(t=>t.font))/2,essentialMinFinalTextPx:Math.min(...essentialText.map(t=>t.font))/2,storyNumbers:[...document.querySelectorAll('[data-story-number]')].map(el=>+el.dataset.storyNumber),layoutBoxes:['#artboard','.masthead','.masthead h1','.edition-count','.features','.index','.briefs','.reporting-key','.key-statuses','.footer','.story','.story-body','.brief'].flatMap(selector=>box(selector)),canvas:document.querySelector('#artboard').getBoundingClientRect().toJSON()};
+  });
+  const bytes=await page.locator('#artboard').screenshot({type:'png',animations:'disabled'});
+   await sharp(bytes).resize(1024,1024,{kernel:'lanczos3'}).flatten({background:'#F7F6F2'}).removeAlpha().toColourspace('srgb').withIccProfile('srgb').png({palette:false,compressionLevel:9,effort:10}).toFile(output);
+  fs.mkdirSync('artifacts/news-qa',{recursive:true});
+  for(const size of [512,300])await sharp(output).resize(size,size,{kernel:'lanczos3'}).png().toFile(`artifacts/news-qa/preview-${size}.png`);
+  const hash=crypto.createHash('sha256').update(fs.readFileSync(output)).digest('hex');
+  const result={output,bytes:fs.statSync(output).size,sha256:hash,errors,audit};
+  fs.writeFileSync('artifacts/news-qa/render-report.json',JSON.stringify(result,null,2));
+  console.log(JSON.stringify({...result,audit:{...audit,clipped:audit.clipped.slice(0,8),overlaps:audit.overlaps.slice(0,12),clippedCount:audit.clipped.length,overlapCount:audit.overlaps.length}},null,2));
+}finally{await browser.close();}
