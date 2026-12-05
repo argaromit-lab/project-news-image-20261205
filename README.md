@@ -6,8 +6,9 @@
 
 An original illustrated world-news image: six large illustrated reports,
 30 sourced briefs and a real Natural Earth map. The news count is 36. Every
-report has a source URL, evidence note and date rationale in
-`sources.json`.
+report has a source URL, evidence note and date rationale in the canonical
+`edition.mjs` ledger. The build also exports `sources.json` locally; that
+generated copy is not part of the submitted snapshot.
 
 ## Run it
 
