@@ -45,7 +45,7 @@ rows.find(r=>r[0]===5)[14]='Speaking at the Doha Forum, Iran’s foreign ministe
 rows.find(r=>r[0]===6)[14]='The intelligence chief called for guardrails against cyber disruption and AI misuse. This was a warning about risk, not a report of an active AI attack.';
 
 const compactCaptions={
-  1:'Officials: 12 dead nationwide; five hurt at the tree.',
+  1:'Officials: 12 dead nationwide; five hurt in drone attack.',
   2:'Pakistan: eight hostages killed; attackers killed by security forces.',
   3:'Seven candidates; marbles mark the vote; result pending.',
   4:'CCTV: 26 dead; fire began Friday local time; toll may change.',
