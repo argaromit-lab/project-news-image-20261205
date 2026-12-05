@@ -1,4 +1,5 @@
-// Thirteen independently drawn, symbolic vector scenes. No stock or competitor artwork.
+// Independently drawn, symbolic vector scenes. No stock or competitor artwork.
+import {leadArtwork} from './lead-art.mjs';
 const palettes={sky:'#DCEEFF',cream:'#FFF3D6',mint:'#E6F4EA',ink:'#161616',red:'#B91C1C',blue:'#1D4ED8',green:'#047857',gold:'#D97706'};
 const rect=(x,y,w,h,fill,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
 const circle=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
@@ -29,5 +30,6 @@ const art={
 art.court=()=>rect(0,0,600,260,palettes.cream)+sun(509,66)+path('M0 211Q260 169 600 210V260H0Z','#C5BA93')+rect(61,121,291,89,'#F3E7C7')+path('M40 123L205 46L373 123Z','#F7F3EB')+rect(50,123,310,13,'#BFAE87')+Array.from({length:6},(_,i)=>rect(73+i*48,137,23,68,'#F9F4E3')).join('')+rect(46,206,319,11,'#AD9D77')+rect(31,220,347,10,'#F2E7CA')+rect(416,143,132,71,'#7C8582')+Array.from({length:7},(_,i)=>rect(426+i*16,157,6,43,'#273E4A')).join('')+rect(400,214,163,12,'#5C706F')+line(386,55,386,223,'#3E5660',5)+rect(389,56,75,46,'#F8F3E2')+Array.from({length:4},(_,i)=>rect(389,56+i*12,75,6,'#AA3836')).join('')+rect(389,56,32,26,'#315576');
 export function scene(name,label){
   if(!art[name]) throw new Error('Unknown illustration '+name);
-  return `<svg class="scene" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="${label.replaceAll('"','&quot;')}"><title>${label}</title><g transform="scale(1 .7307692308)">${art[name]()}</g></svg>`;
+  const artwork=leadArtwork(name)||art[name]();
+  return `<svg class="scene" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label.replaceAll('"','&quot;')}"><title>${label}</title>${artwork}</svg>`;
 }

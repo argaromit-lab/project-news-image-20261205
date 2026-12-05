@@ -1,6 +1,9 @@
 # Asset provenance
 
-- Thirteen SVG scenes: original code in `scenes.mjs`, MIT. Symbolic illustrations.
+- Original SVG scenes in `scenes.mjs` and six dimensional lead drawings in
+  `lead-art.mjs`, MIT. Authored vector illustrations, not stock images or
+  photographs. The lead drawings use natural proportions, material shading,
+  perspective and cast shadows; they are not incident reconstructions.
 - `land.geojson`: Natural Earth 1:110m land, public domain. Downloaded from
   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson
   Natural Earth terms: https://www.naturalearthdata.com/about/terms-of-use/

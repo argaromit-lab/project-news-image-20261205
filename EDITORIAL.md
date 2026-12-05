@@ -35,9 +35,13 @@ scopes and must not be added together.
 Layout wireframe: dark masthead with dominant date, short deck and compact
 Natural Earth map; six illustrated lead stories in a three-column by two-row
 grid; a three-column, ten-row sourced index for dispatches 7–36; five excluded
-stories and a reporting key. Cards 4–6 carry added source-qualified context.
-Illustrations are symbolic original vectors, not reconstructions or documentary
-photographs.
+stories and a reporting key. All six full headlines occupy one line in Barlow
+Condensed SemiBold, with 142px-tall artwork on the final 1024px image. No headline
+or caption is shortened to achieve this. The lead illustrations are original
+dimensional vectors with natural aspect ratios, material shading, perspective
+and cast shadows. They remain symbolic illustrations, not reconstructions or
+documentary photographs. The user explicitly retained all 36 reports: the
+300px overview is not a full-text reading edition.
 
 Map: Natural Earth 1:110m land, public domain, equirectangular projection.
 Coordinates identify the reporting/event city or region, not exact incident

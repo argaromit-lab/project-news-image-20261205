@@ -48,7 +48,10 @@ check('Thirty briefs fit the three-column grid',(html.match(/class="brief"/g)||[
 check('All brief headlines are complete, never ellipsized',render.audit.briefRows.length===30&&render.audit.briefRows.every(row=>!row.headlineOverflow&&!row.ellipsis&&row.sourceGap>=11));
 check('Brief headline text is unchanged',render.audit.briefRows.every(row=>row.headline===edition.stories.find(s=>s.id===row.story).displayHeadline));
 check('Source right edges align in each column',[0,1,2].every(column=>{const rights=render.audit.briefRows.filter(row=>row.column===column).map(row=>row.sourceRight);return Math.max(...rights)-Math.min(...rights)<=.5;}));
-check('Card four fills its two headline lines',render.audit.featureHeadlines.some(item=>item.story===4&&item.lines===2&&item.gapToCaption<12));
+check('All six complete feature headlines fit one line',render.audit.featureHeadlines.length===6&&render.audit.featureHeadlines.every(item=>item.lines===1&&item.textFits&&item.finalFontPx>=26));
+check('Feature headline wording is unchanged',render.audit.featureHeadlines.every(item=>item.headline===edition.stories.find(s=>s.id===item.story).headline));
+check('All six illustrations are taller and preserve natural proportions',render.audit.illustrations.length===6&&render.audit.illustrations.every(item=>item.frameHeight===284&&item.viewWidth===600&&item.viewHeight===260&&item.preserveAspectRatio==='xMidYMid slice'));
+check('Every lead illustration has labelled material shading',render.audit.illustrations.every(item=>item.materialDefinitions>=10&&item.semanticLabel.length>20));
 check('Every report retains its exact source link',render.audit.sourceLinks.length===36&&render.audit.sourceLinks.every(link=>link.href===edition.stories.find(s=>s.id===link.story).source.url&&link.target==='_blank'&&link.noopener&&link.tabbable));
 check('Geometry audit belongs to the exported image',render.sha256===sha256);
 const report={artifact:'entry.png',sha256,bytes:b.length,checks,scope:'PNG integrity, unchanged 36-report ledger and source links, full-text brief layout, all local font faces and deterministic geometry; source truth reviewed separately',limitations:['Dense briefs and source details are intended for the full 1024px image, not the 300px preview.','No new editorial verification, make.fun server grade or ranking is implied.']};
