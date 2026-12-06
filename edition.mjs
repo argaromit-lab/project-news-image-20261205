@@ -185,7 +185,7 @@ const leadCopy={
   1:{lines:['Ukraine strikes','kill at least 12'],caption:'Officials: 12 dead nationwide; five hurt in strike.',context:'Public holiday crowds face wartime risk.'},
   2:{lines:['Hostages killed','at Reko Diq mine'],caption:'Pakistan: eight hostages dead; gunmen killed.',context:'Mine security is an investment risk.'},
   3:{lines:['Barrow seeks','a third term'],caption:'Seven candidates; marbles; result pending.',context:'The vote decides who leads The Gambia next.'},
-  4:{lines:['Tunnel fire','kills 26'],caption:'CCTV: 26 dead; blaze began Friday local time.',context:'The inquiry puts tunnel evacuation in focus.'},
+  4:{lines:['Tunnel fire','kills 26'],caption:'CCTV: 26 dead; toll confirmed Saturday.',context:'The inquiry puts tunnel evacuation in focus.'},
   5:{lines:['Iran sets terms','for talks'],caption:'Araghchi: US must move next; no new accord.',context:'No new accord closes the diplomatic gap.'},
   6:{lines:['MI6 warns of','AI peril'],caption:'MI6 chief urges AI and cyber safeguards.',context:'The warning links AI to national security.'}
 };
@@ -198,6 +198,11 @@ const shortBriefs={
 };
 for(const s of edition.stories){
   if(leadCopy[s.id])Object.assign(s,{headlineLines:leadCopy[s.id].lines,caption:leadCopy[s.id].caption,context:leadCopy[s.id].context});
+  if(s.id===4){
+    s.source.evidence='CCTV reported the increased toll of 26 on Saturday; the fire began late Friday local time.';
+    s.source.updatedUtc='2026-12-05T13:01:00Z';
+    s.inclusionReason=s.source.evidence;
+  }
   if(shortBriefs[s.id])s.displayHeadline=shortBriefs[s.id];
   delete s.mapExclusionReason;
   if(!s.location)s.mapExclusionReason='Worldwide company announcement; no unique incident point.';
