@@ -175,12 +175,12 @@ for(const[id,storyId,value,unit,scope]of extraFacts){
 
 // The five-zone edition prioritizes legibility over the previous 36-item quota.
 // Stable source/story IDs keep the evidence trail intact across revisions.
-const selectedIds=[1,2,3,4,5,6,7,8,9,10,12,13,14,15,17,20,21,24,29,30,34,36];
+const selectedIds=[1,2,3,4,5,6,7,8,9,10,12,13,17,21,24,29,30,34];
 edition.stories=edition.stories.filter(s=>selectedIds.includes(s.id));
 edition.sources=edition.stories.map(s=>s.source);
 edition.facts=edition.facts.filter(f=>f.sourceIds.every(id=>edition.sources.some(s=>s.id===id)));
 edition.expectedStoryCount=edition.stories.length;
-edition.editorialNote='Twenty-two sourced reports: six illustrated leads with editorial context and sixteen briefs in two columns of eight. Publication timestamps are not event timestamps. Context is explanatory editorial framing, not independent corroboration. The four restored briefs retain source provenance and explicit date qualifications.';
+edition.editorialNote='Eighteen sourced reports: six illustrated leads with editorial context and twelve briefs in two columns of six. Brief headlines use 24px Condensed Bold at the 1024px export. The selection spans six inhabited continents. Publication timestamps are not event timestamps; illustrations and context are symbolic editorial framing, not independent corroboration. Omitted briefs are an editorial density choice, not factual retractions.';
 const leadCopy={
   1:{lines:['Ukraine strikes','kill at least 12'],caption:'Officials: 12 dead nationwide; five hurt in strike.',context:'Public holiday crowds face wartime risk.'},
   2:{lines:['Hostages killed','at Reko Diq mine'],caption:'Pakistan: eight hostages dead; gunmen killed.',context:'Mine security is an investment risk.'},
