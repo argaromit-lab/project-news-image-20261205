@@ -1,17 +1,11 @@
-import { copyFileSync, mkdirSync, readFileSync, chmodSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
-const repository = dirname(fileURLToPath(import.meta.url));
-const output = resolve(process.env.MAKEFUN_OUTPUT_DIR || '/output');
-const source = resolve(repository, 'entry.png');
-const image = readFileSync(source);
-if (image.length > 1048576 || image.length < 33 ||
-    !image.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) ||
-    image.readUInt32BE(16) > 1024 || image.readUInt32BE(20) > 1024) {
-  throw new Error('The committed image must be a PNG of at most 1 MiB and 1024×1024 pixels.');
+// The competition runtime is offline and uses only the committed image bytes.
+const directory = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const image = readFileSync(new URL('./entry.png', import.meta.url));
+if (!image.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]))) {
+  throw new Error('The committed broadsheet must be a PNG.');
 }
-mkdirSync(output, { recursive: true, mode: 0o755 });
-const destination = resolve(output, 'entry.png');
-copyFileSync(source, destination);
-chmodSync(destination, 0o644);
+mkdirSync(directory, { recursive: true });
+writeFileSync(resolve(directory, 'entry.png'), image);

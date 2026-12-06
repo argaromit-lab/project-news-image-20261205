@@ -6,7 +6,7 @@ node_modules/
 transcripts*.tar.gz
 *.log
 
-# Generated ledger export; edition.mjs is the canonical source.
+# Prior local ledger export; sixband/edition.mjs is canonical.
 sources.json
 
 # Unused local font assets are not part of the published artwork build.
@@ -14,6 +14,4 @@ fonts/Inter-Regular.ttf
 fonts/Inter-OFL.txt
 fonts/Oswald-Bold.ttf
 fonts/Oswald-OFL.txt
-fonts/PlayfairDisplay-Bold.ttf
 fonts/PlayfairDisplay-Italic.ttf
-fonts/Playfair-OFL.txt
