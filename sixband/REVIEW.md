@@ -1,8 +1,21 @@
 # Local rebuild review
 
-## Current micro correction
+## Current local color trial
 
-Current PNG SHA-256: `377b7d5093cd175243aff28eb353391f48b8bc36802a88f9b10dc1210a3ecddb`;
+Current PNG SHA-256: `c45dcf11eec0466ee657fa268b44ae4a1357ce7cdb1c3360eec6d9631d4828b3`;
+345,779 bytes. Briefs 14–37 now use a near-black background, white report copy,
+gold numbers and light-gray source names. The four original evidence colors
+remain, with a light outline for separation from black. CSS contrast ratios
+are 17.59:1 for copy, 12.85:1 for numbers and 12.52:1 for sources. Comparison
+against the b827974 unquantized render finds zero changed pixels outside the
+brief digest. Technical gate, direct project audit and anti-slop check pass;
+the generic binding limitation remains. Inspected 1024px and 512px exports.
+This is a local styling trial only. The submission at b827974 is unchanged;
+earlier external critic scores belong to the base artwork, not this variant.
+
+## Micro correction at b827974
+
+Micro-correction PNG SHA-256: `377b7d5093cd175243aff28eb353391f48b8bc36802a88f9b10dc1210a3ecddb`;
 335,557 bytes. Only DAY IN NUMBERS references 4 and 5 were moved beside their
 respective values 7 and 12. A comparison of the unquantized 2048px renders
 finds zero changed pixels outside those two statistic cells. The final PNG's
