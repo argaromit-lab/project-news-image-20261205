@@ -5,7 +5,7 @@ Read at 1024 pixels; the date, geographic spread and principal illustrations
 should remain identifiable at 300 pixels. Smaller summaries and attribution
 are intended for the full-size image.
 
-Selection: 24 sourced dispatches: six illustrated leads and 18 briefs. Calendar
+Selection: 18 sourced dispatches: six illustrated leads and 12 briefs. Calendar
 observances are omitted rather than counted as news. Six continents are
 represented, including Mercosur through the Saturday Korean trade-ministry
 announcement. No fabricated aggregate casualty count or continent-based story
@@ -34,14 +34,16 @@ scopes and must not be added together.
 
 Layout wireframe: charcoal masthead, 56px white date and one UTC rail; six
 equal cards in a three-column by two-row grid; full-width section rail; a
-34% lower-left map beside two columns of nine sourced briefs; Date Check
-and complete outlet list. Headlines use 32px Roboto over two lines, facts
+34% lower-left map beside two columns of six sourced briefs; one-line Date Check.
+Source names are shown per report, without a duplicate footer list.
+Headlines use 32px Roboto over two lines, facts
 use 19px Barlow Condensed, editorial context uses 18.5px and sources use 18px.
-Brief headlines use 21px. Every displayed text run, including map numbers,
+Brief headlines use 28px Barlow Condensed Bold (actual weight 700), and DATE
+CHECK uses 22px in the same Bold face. Every displayed text run, including map numbers,
 is measured at no less than 18px in the 1024px output.
 
-The latest instruction reduces the previous 36-story quota to prioritize
-reading. Display numbers now run 1–24; `ledgerId` and unchanged source IDs
+The latest instruction reduces the previous 24-story quota to prioritize
+reading. Display numbers now run 1–18; `ledgerId` and unchanged source IDs
 preserve the earlier evidence trail. Headline and fact copy is edited for
 the new content budget without adding new casualty counts or independent
 sources. The six context boxes are explicitly editorial explanations.
@@ -49,11 +51,14 @@ sources. The six context boxes are explicitly editorial explanations.
 The requested 125px illustrations cannot fit alongside the requested type
 and context in 230px card rows: those parts require over 300px per card.
 The composition retains 84px-tall art and approximately 266px card rows,
-with a 254px lower deck, so the minimum type size can be respected. The
-footer uses two lines of dated exclusions and one full source line.
+with a 288px lower deck, so larger brief type has sufficient row spacing. The
+footer uses one 22px Bold line with all five existing exclusions grouped
+under 3 Dec and 4 Dec. No unverified Cuba blackout, Lebanon strike or 6 Dec
+event is inserted simply to match the user's example.
 These are measured compromises, not exact replication of the requested Y
 coordinates. At 300px, 18px body text becomes 5.27px and is not guaranteed
-readable; the date, lead hierarchy and locator system are the overview.
+readable; 28px brief headlines become 8.20px, an improvement in scan size
+that still does not guarantee full-text readability on a 300px thumbnail.
 
 The lead illustrations remain original dimensional vectors with natural
 aspect ratios, material shading, perspective and cast shadows. A bottom
@@ -66,7 +71,12 @@ sites. The lower-left map has numbered red locators 1–6 with leaders to the
 projected report locations and a six-location legend. Both reports 5 and 6
 took place in Doha; their displaced labels share the correct Doha anchor.
 White dots represent the other fixed report locations. The global Binance
-announcement has no invented incident point. Natural Earth is public domain.
+announcement is among the six briefs omitted in this selection. Natural Earth
+is public domain. The retained briefs cover US politics and justice, Indian
+aviation, South African weather, Australian sport, Korea–Mercosur trade,
+Nigerian security, the NZ recount, Venezuelan politics, Italian health and
+international environmental negotiations. Dropped briefs are editorial
+omissions, not factual retractions.
 
 Export: Lanczos3 resizing, bounded color quantization without dithering,
 and RGB PNG-24 re-encoding with an embedded sRGB profile. A second render
