@@ -1,5 +1,19 @@
 # Local rebuild review
 
+## Current micro correction
+
+Current PNG SHA-256: `377b7d5093cd175243aff28eb353391f48b8bc36802a88f9b10dc1210a3ecddb`;
+335,557 bytes. Only DAY IN NUMBERS references 4 and 5 were moved beside their
+respective values 7 and 12. A comparison of the unquantized 2048px renders
+finds zero changed pixels outside those two statistic cells. The final PNG's
+global palette optimization may shift individual color values elsewhere.
+Technical gate and direct project audit pass with zero detected geometry
+issues. The user confirmed that 05:19/12:04 UTC were example times, so neither
+was inserted; the verified 19:17 UTC on story 3 remains. The following critic
+and runtime review applies to the base rebuild, not a new critic evaluation.
+
+## Base rebuild at 6a122e3
+
 Final artwork SHA-256: `8140e5eb9090eff03ab7f8407145e658c9e9023c783ad16d354cab201b6a7547`.
 Edition: Saturday 5 December 2026. Format: 37 stories, six inhabited continents,
 thirteen original pictured panels, twenty-four briefs, six bands.
