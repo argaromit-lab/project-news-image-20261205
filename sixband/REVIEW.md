@@ -1,5 +1,86 @@
 # Local rebuild review
 
+## Current three-font typography revision
+
+Final `entry.png`: SHA-256
+`671ce88b2ab3bcb0611b2db2ae4e659f3ebf8f5e3607e5a9991862ffa7aa6caa`,
+340,963 bytes, 1024 by 1024. The user explicitly chose the compact square
+after the exact requested type-scale trial measured 2048 by 3653.39.
+
+Only three font families load: Playfair Display Bold for the date and all
+thirteen card titles; Oswald Bold for figures, categories, pills, ribbons and
+map labels; Inter for prose, sources, briefs and the footer. Inter SemiBold is
+an authentic variable-font weight, with font synthesis disabled. Final sizes:
+date 58px, lead 30px, medium 19px, summary 14px, brief 17px, outlet/footer 13px.
+Headline leading remains 1.08 and 1.12; summaries and briefs use 1.25.
+
+Cards now follow their content instead of fixed headline/source tracks. All
+thirteen headlines fit two lines. Sources align near card bases, with exactly
+5px clearance for leads and 4px for medium cards. All twenty digest outlets
+align to the right edge of their respective column. The top gold rule remains.
+
+News integrity: `edition.mjs`, `data.js`, `sources.json`, `page.js` and `art.js`
+match the hashes captured before this task. Removing style blocks from the
+before/after HTML yields byte-identical markup and wording. No news, claim,
+source, time, number, map coordinate or illustration was rewritten.
+
+Executed checks: `node render.mjs`, `node validate.mjs`, the focused actual-ink
+audit in `.makefun-kit/typography-ink.mjs`, a fresh independent renderer/export,
+and two local `node main.ts` runtime executions. Direct project audit PASS;
+zero detected actual-ink overlaps or SVG label clipping; all font checks true;
+zero browser/network errors. Both exported renders and both runtime copies
+match the final SHA-256. Final full-size and 512/300 previews were inspected.
+The initial runtime executions were Windows runs. During the authorized
+submission preflight, two additional isolated Linux runs used the competition's
+pinned Node image, no network, a read-only root/repository, one CPU, 512 MB,
+64 processes and user 65534. Both exited 0 and produced the final image hash;
+evidence is in `.makefun-kit/typography-submit-runtime.json`.
+
+The unmodified shared quality gate remains FAIL / REVIEW_REQUIRED: 171 text
+fragments are below its 14px support floor; 14 essential-scroll-height, seven
+range-overlap and one SVG ancestor warnings remain. Separate painted-glyph
+measurements found zero overlaps or clipping. Canonical data validation PASS;
+the established generic one-line brief binding mismatch remains. This is an
+explicit compact-profile limitation, not a clean shared-gate result. At 300px,
+the image communicates hierarchy and scenes; all prose is intended for 1024px.
+
+Anti-slop PASS, severity 0, zero gating hits, two advisories, no external
+stylesheets.
+
+| Guard | Hits | Action | Reason |
+| --- | ---: | --- | --- |
+| `safe-green-default` | 1 | Retained | Established CONFIRMED evidence color |
+| `overused-font-stack` | 1 | Retained | User explicitly requested Inter |
+
+External critics reviewed the preceding `8c3915ee...` candidate before the
+final six-pixel authoring-space header clearance: Groq 62/100, Gemini 88/100.
+Groq's missing-font and truncated-headline allegations conflict with loaded
+font evidence and visible complete titles. Gemini's duplicate-date premise
+is absent from the image; pin colors preserve their evidence meaning. Both
+critics' density concerns remain relevant. These are not scores for the final
+artifact, and neither a unanimous critic pass nor a leaderboard improvement
+is claimed. No new source-truth research or full competition upgrade cycle was
+performed. Work remains local, with the pre-existing working-tree changes
+preserved. Backup: `.makefun-kit/typography-before/`.
+
+## Earlier 20-brief readability revision
+
+Current `entry.png`: SHA-256 `81c1f93f14173cf33392134fed50399c3dac885516b675f8c17784358f51d6a3`,
+334,754 bytes. The edition now shows 33 items total: three leads, ten pictured
+reports and twenty briefs in two columns of ten. Four lower-priority forum
+remarks were removed. The digest switches to local Roboto Medium/SemiBold,
+uses 47px authoring rows, 16.5px export headlines and 14px source labels.
+
+Inspected `entry.png` plus the 400px and 300px previews. `node build.mjs`,
+`node render.mjs` and `node validate.mjs` pass; the custom audit reports zero
+geometry errors, six-continent coverage and 13 pin labels. The official
+technical gate passes with deterministic reload and canonical data checks;
+its generic visible-binding check still fails on the one-line brief profile.
+The anti-slop detector passes with one advisory; no independent critic review
+or fresh source-content verification was performed in this narrow update.
+`node main.ts` produces bytes identical to `entry.png`. The local result has
+not been pushed or submitted.
+
 ## Current local map refinement
 
 Current PNG SHA-256: `0d7064796a0b75780b175e8614abbfd1c0d73b7ec9efaed5a374eff71ffba3e3`;

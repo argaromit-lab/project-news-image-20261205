@@ -1,6 +1,6 @@
 # Editorial policy for the six-band rebuild
 
-The 37 numbered items are separate events, public statements, announcements,
+The 33 numbered items are separate events, public statements, announcements,
 match outcomes or first-published interviews. The date is 5 December 2026,
 UTC. All numeric claims and source IDs live in `sixband/edition.mjs`.
 
@@ -35,6 +35,7 @@ visible time is Brasilia time when it conflicts with its structured metadata.
 
 Known limits: detailed digest text requires the full 1024px output; supporting
 copy uses the user-approved compact type profile below the skill's default
-18px floor. Several diplomatic items come from distinct speeches at one
-forum. A technical PASS is neither independent fact-checking nor a forecast
+18px floor. The digest uses Inter for more open letterforms and wider row
+spacing; four lower-priority Doha Forum remarks were removed to avoid repeating
+one event cluster. A technical PASS is neither independent fact-checking nor a forecast
 of the contest judge's result.

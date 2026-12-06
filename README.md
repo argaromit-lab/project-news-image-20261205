@@ -1,12 +1,12 @@
-# Saturday 5 December 2026: 37 stories in six bands
+# Saturday 5 December 2026: 33 stories in six bands
 
 [![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![rank](https://make.fun/badge/news-image-20261205/argaromit-lab/project-news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![reward](https://make.fun/badge/news-image-20261205/argaromit-lab/project-news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
-An original square world-news broadsheet: 37 sourced items across six inhabited
+An original square world-news broadsheet: 33 sourced items across six inhabited
 continents, thirteen newly drawn SVG panels, a Natural Earth locator map and
-twenty-four one-line briefs. The six bands are the charcoal date masthead,
+20 one-line briefs. The six bands are the charcoal date masthead,
 linked key numbers, three leads, ten medium cards, integrated map/digest and
 the two-part date/evidence footer.
 
@@ -50,12 +50,18 @@ distinguishes Friday announcements and the Tuesday Naoero order from new
 Saturday developments. An official statement is an authority's own word;
 it is not independent verification of every assertion in that statement.
 
-The user selected compact 1024 mode after the full requested panel sizes were
-shown not to fit. At final size, lead headlines are 31px, medium headlines
-20px, briefs 18px and supporting copy 14–15px. Pictured panel heights are 85px
-and 54px. The complete digest is intended to be read at 1024px; 300px is an
-overview of the hierarchy and scenes. This is an explicit density tradeoff,
-not a claim that every brief is readable at thumbnail size.
+The user confirmed compact 1024 mode after a full-size three-font trial
+required a taller page. Playfair Display Bold carries the date and all thirteen
+card headlines; Oswald Bold carries figures, categories, location pills and
+evidence ribbons; Inter carries the remaining copy, with real SemiBold for
+briefs. Final sizes are 58px for the date, 30px for lead headlines, 19px for
+medium headlines, 14px for summaries, 17px for briefs and 13px for their
+right-aligned outlets and the footer. Source lines sit 4–5px above card bases.
+All 33 news records and the visible wording were preserved. The twenty briefs
+remain in two columns of ten. Pictures are 78px and 52px high. The digest is
+intended for 1024px reading; 300px preserves the hierarchy and scenes. The
+shared gate's 14px supporting-text floor remains an explicit compact-profile
+limitation, not a claim that every brief is readable at thumbnail size.
 
 Technical rendering, canonical consistency, visible bindings and editorial
 judgment are separate checks. The shared gate expects repeated literal status

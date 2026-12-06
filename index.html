@@ -3,89 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=2048, initial-scale=1">
-<title>Saturday 5 December 2026 | 37-story world broadsheet</title>
+<title>Saturday 5 December 2026 | 33-story world broadsheet</title>
 <style>
-@font-face{font-family:Broadsheet;src:url('fonts/BarlowCondensed-Bold.ttf');font-weight:700;font-display:block}
-@font-face{font-family:Broadsheet;src:url('fonts/BarlowCondensed-Medium.ttf');font-weight:500;font-display:block}
-@font-face{font-family:DateSerif;src:url('fonts/PlayfairDisplay-Bold.ttf');font-weight:700;font-display:block}
+@font-face{font-family:"Playfair Display";src:url('fonts/PlayfairDisplay-Bold.ttf');font-weight:700;font-display:block}
+@font-face{font-family:Oswald;src:url('fonts/Oswald-Bold.ttf');font-weight:700;font-display:block}
+@font-face{font-family:Inter;src:url('fonts/Inter-Variable.ttf');font-weight:100 900;font-display:block}
+/* Compact 1024 export, approved after measuring the full requested type scale. */
+:root{--font-editorial:"Playfair Display",Georgia,serif;--font-display:Oswald,"Arial Narrow",sans-serif;--font-ui:Inter,Arial,sans-serif;--size-lead:60px;--size-medium:38px;--size-summary:28px;--size-brief:34px;--size-outlet:26px;--size-footer:26px}
 *{box-sizing:border-box}html,body{margin:0;width:2048px;height:2048px;background:#fff;color:#181a1f}
-body{font-family:Broadsheet,Arial,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+body{font:400 28px/1.25 var(--font-ui);font-synthesis:none;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,figure{margin:0}svg{display:block}b,strong{font-weight:700}
-.artboard{width:2048px;height:2048px;display:grid;grid-template-rows:200px 104px 490px 570px 530px 154px;background:#fff}
-.masthead{background:#181a1f;color:#fff;position:relative;padding:4px 26px;display:grid;grid-template-columns:1fr 422px;column-gap:26px}
-.weekday{font-size:28px;line-height:32px;font-weight:700;letter-spacing:1px}
-h1{font:700 98px/130px DateSerif,Georgia,serif;white-space:nowrap;letter-spacing:0}
-.dek{font-size:28px;line-height:32px;color:#e2e8f0;white-space:nowrap}
-.edition-tally{align-self:center;border:2px solid #f2b947;text-align:center;padding:9px 6px}
-.tally-top{font-size:64px;line-height:65px;font-weight:700;color:#ffce6b}
-.tally-middle{font-size:32px;line-height:37px;font-weight:700}
-.tally-bottom{font-size:28px;line-height:33px;color:#e2e8f0}
-.numbers{display:grid; grid-template-columns:246px repeat(6,1fr); background:#fff}
-.number-label{background:#8e2424;color:#fff;font-size:35px;line-height:37px;font-weight:700;display:flex;align-items:center;padding:10px 24px}
-.stat{position:relative;padding:0 17px 0 18px;display:flex;flex-direction:column;justify-content:center;border-right:2px solid #cbd5e1}
-.stat-value{font-size:60px;line-height:61px;font-weight:700;color:#8e2424}
-.stat-caption{font-size:28px;line-height:31px;white-space:nowrap}
-.stat-ref{position:absolute;right:15px;top:12px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#181a1f;color:#fff;font-size:28px;font-weight:700;line-height:34px}
-.stat-pair{display:flex;align-items:center;gap:12px}.stat-ref-paired{position:static;flex:0 0 34px}
-.lead-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:12px 12px 0}
-.lead{min-width:0;border-right:2px solid #b8bdc5;display:grid;grid-template-rows:170px 1fr}
-.lead:last-child{border-right:0}.panel{position:relative;overflow:hidden;background:#0c3751}
-.scene{height:100%;width:100%;display:block}.scene svg{height:100%;width:100%}
-.location{position:absolute;top:10px;left:12px;max-width:95%;color:#fff;background:#181a1f;padding:3px 12px 4px;border-radius:18px;font-size:28px;line-height:32px;font-weight:700;white-space:nowrap}
-.location .story-no{color:#ffce6b;margin-right:6px}
-.ribbon{position:absolute;left:0;bottom:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:3px 13px;color:var(--status-ink,#fff);font-size:28px;line-height:31px;font-weight:700;background:var(--status)}
-.ribbon .evidence{font-size:28px;line-height:31px}
-.lead-copy{padding:4px 24px;display:grid;grid-template-rows:32px 134px 62px 38px 34px;align-content:start}
-.category{color:#8e2424;font-weight:700;font-size:28px;line-height:32px;white-space:nowrap}
-.lead h2{font-size:62px;line-height:64px;letter-spacing:0;font-weight:700;white-space:pre-line}
-.summary{font-size:30px;line-height:32px;white-space:pre-line}
-.why{font-size:28px;line-height:30px;background:#f1ece1;padding:1px 7px;align-self:center}
-.why b{color:#8e2424}.sources{font-size:28px;line-height:32px;white-space:nowrap;color:#39434e;align-self:end}
-.time{float:right;color:#39434e}
-.medium-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,285px);padding:0 12px}
-.medium{min-width:0;display:grid;grid-template-rows:108px 1fr;border-right:2px solid #b8bdc5;border-top:2px solid #b8bdc5}
-.medium:nth-child(5n){border-right:0}.medium .location{font-size:28px;line-height:29px;top:5px;left:7px;padding:2px 8px;max-width:98%}
-.medium .ribbon{font-size:28px;line-height:32px;padding:0 8px;bottom:5px;gap:8px}
-.medium .evidence{font-size:28px;line-height:32px}
-.medium-copy{padding:1px 24px;display:grid;grid-template-rows:30px 86px 28px 28px;align-content:start}
-.medium .category{font-size:28px;line-height:30px}
-.medium h3{font-size:40px;line-height:42px;font-weight:700;white-space:pre-line;letter-spacing:0}
-.detail{font-size:28px;line-height:28px;white-space:nowrap}.medium .sources{font-size:28px;line-height:28px}
-.integrated{display:grid;grid-template-columns:25% 75%;border-top:3px solid #181a1f;margin:0 12px}
-.map-zone{position:relative; background:#f1f5f9; padding:7px 10px 5px; min-width:0}
-.zone-title{font-size:32px;line-height:36px;font-weight:700}.map-note{font-size:28px;line-height:31px;color:#39434e}
-.world-map{width:100%;height:320px;margin-top:0}.world-map svg{width:100%;height:100%}
-.map-caption{font-size:28px;line-height:30px;color:#39434e}
-.mini-timeline{border-top:2px solid #c3ccd3;margin-top:2px;padding-top:3px;display:grid;grid-template-columns:1fr 1fr;gap:0 8px;font-size:28px;line-height:29px}
-.digest{min-width:0;background:#101114;color:#f5f7fa}.digest-heading{display:flex;justify-content:space-between;align-items:center;height:48px;background:#181a1f;color:#fff;padding:0 16px;font-size:32px;line-height:36px;font-weight:700}
-.digest-heading span{color:#ffce6b;font-size:28px;font-weight:500}
-.brief-columns{display:grid;grid-template-columns:1fr 1fr;padding:2px 11px 0 15px;gap:14px}
-.brief-column{min-width:0}.brief{display:flex;align-items:center;gap:7px;height:40px;white-space:nowrap;min-width:0;font-size:36px;line-height:40px;border-bottom:1px solid #30343b}
-.status-square{width:20px;height:20px;flex:0 0 20px;background:var(--status)}
-.digest .status-square{outline:1px solid #aab5c4}
-.brief-number{font-weight:700;flex:0 0 32px;color:#ffce6b}.brief-copy{position:relative;top:-3px;font-size:36px;line-height:40px;letter-spacing:0}.brief-source{font-size:28px;line-height:40px;color:#cbd3df;margin-left:2px}
-.audit-footer{padding:5px 12px 0;background:#fff;display:grid;grid-template-rows:91px 52px;gap:2px}
-.date-check{--slop-allow:redundant-border;border:3px solid #b91c1c;background:#fff7f4;display:grid;grid-template-columns:155px 1fr;gap:12px;align-items:center;padding:2px 10px}
-.date-label{font-size:36px;line-height:38px;color:#b91c1c;font-weight:700}
-.date-copy{font-size:28px;line-height:28px}.date-copy b{color:#8e2424}
-.sure{display:flex;align-items:center;gap:17px;font-size:28px;line-height:32px;white-space:nowrap}
-.sure-title{font-weight:700;font-size:30px}.legend-key{display:flex;gap:6px;align-items:center}.legend-square{display:inline-block;width:27px;height:27px}.drawings{margin-left:auto;font-size:28px;color:#39434e}
+.artboard{width:2048px;height:2048px;display:grid;grid-template-rows:206px 104px auto auto minmax(0,1fr) auto;background:#fff}
+.masthead{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 422px;gap:26px;padding:18px 26px 8px;background:#181a1f;color:#fff}
+.masthead::before{content:"";position:absolute;top:8px;left:26px;right:26px;height:2px;background:#f2b947}
+.weekday{font:700 24px/28px var(--font-display);letter-spacing:1px}
+h1{margin-bottom:6px;font:700 116px/116px var(--font-editorial);white-space:nowrap}
+.dek{font:400 24px/30px var(--font-ui);color:#e2e8f0;white-space:nowrap}
+.edition-tally{align-self:center;border:2px solid #f2b947;text-align:center;padding:10px 6px}
+.tally-top{font:700 64px/1.1 var(--font-display);color:#ffce6b}
+.tally-middle,.tally-bottom{font:700 26px/1.25 var(--font-display)}.tally-bottom{color:#e2e8f0}
+.numbers{display:grid;grid-template-columns:200px repeat(6,minmax(0,1fr));border-bottom:2px solid #181a1f}
+.number-label{display:flex;align-items:center;padding:8px 20px;background:#8e2424;color:#fff;font:700 32px/1.12 var(--font-display)}
+.stat{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;padding:4px 14px;border-right:2px solid #cbd5e1}
+.stat-value{font:700 64px/1 var(--font-display);color:#8e2424}
+.stat-caption{font:400 22px/1.25 var(--font-ui);white-space:nowrap}
+.stat-ref{position:absolute;right:12px;top:10px;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#181a1f;color:#fff;font:700 24px/1 var(--font-display)}
+.stat-pair{display:flex;align-items:center;gap:12px}.stat-ref-paired{position:static;flex:0 0 32px}
+.lead-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 12px 0}
+.lead,.medium{display:flex;flex-direction:column;min-width:0;border-right:2px solid #b8bdc5}
+.lead:last-child,.medium:nth-child(5n){border-right:0}
+.panel{position:relative;flex:0 0 auto;height:156px;overflow:hidden;background:#0c3751}
+.scene,.scene svg{display:block;width:100%;height:100%}
+.location{position:absolute;top:8px;left:12px;max-width:calc(100% - 24px);padding:3px 10px;border-radius:16px;background:#181a1f;color:#fff;font:700 24px/1.15 var(--font-display);white-space:nowrap}
+.story-no{margin-right:6px;color:#ffce6b}
+.ribbon{position:absolute;left:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:3px 12px;background:var(--status);color:var(--status-ink,#fff);font:700 22px/1.15 var(--font-display)}
+.lead-copy,.medium-copy{display:flex;flex:1;flex-direction:column;gap:4px;padding:8px 24px 10px}
+.category{color:#8e2424;font:700 22px/1.15 var(--font-display);white-space:nowrap}
+.lead h2{font:700 var(--size-lead)/1.08 var(--font-editorial);white-space:pre-line;text-wrap:initial}
+.summary,.detail{font:400 var(--size-summary)/1.25 var(--font-ui);white-space:pre-line}
+.why{padding:2px 6px;background:#f1ece1;font:400 22px/1.25 var(--font-ui)}
+.why b{color:#8e2424;font-weight:600}
+.sources{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:5px;margin-top:auto;color:#39434e;font:400 24px/1.25 var(--font-ui)}
+.time{margin-left:auto;white-space:nowrap;font-size:24px}
+.medium-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;padding:0 12px}
+.medium{border-top:2px solid #b8bdc5}.medium .panel{height:104px}
+.medium .location{top:5px;left:7px;max-width:calc(100% - 14px);padding:2px 8px}
+.medium .ribbon{gap:6px;padding:3px 8px}
+.medium-copy{padding:6px 20px 8px;gap:3px}
+.medium h3{font:700 var(--size-medium)/1.12 var(--font-editorial);white-space:pre-line;text-wrap:initial}
+.integrated{display:grid;grid-template-columns:25% 75%;margin:0 12px;border-top:3px solid #181a1f}
+.map-zone{min-width:0;padding:6px 10px;background:#f1f5f9}
+.zone-title{font:700 28px/1.15 var(--font-display)}
+.map-note,.map-caption{font:400 22px/1.25 var(--font-ui);color:#39434e}
+.world-map{width:100%;height:288px}.world-map svg{width:100%;height:100%}
+.world-map text{font-family:var(--font-display)}.world-map [data-pin-label]{font-size:30px}
+.mini-timeline{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding-top:4px;margin-top:4px;border-top:2px solid #c3ccd3;font:400 22px/1.25 var(--font-ui)}
+.digest{display:flex;flex-direction:column;min-width:0;background:#101114;color:#f5f7fa}
+.digest-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:3px 14px;background:#181a1f;font:700 28px/1.2 var(--font-display)}
+.digest-heading span{color:#ffce6b;font-size:24px}
+.brief-columns{display:grid;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:2px 14px 4px}
+.brief-column{display:grid;grid-template-rows:repeat(10,minmax(40px,1fr));min-width:0}
+.brief{display:grid;grid-template-columns:20px 32px minmax(0,1fr) max-content;align-items:center;gap:6px;min-width:0;border-bottom:1px solid #30343b}
+.status-square{display:block;width:20px;height:20px;background:var(--status);outline:1px solid #aab5c4}
+.brief-number{color:#ffce6b;font:700 var(--size-brief)/1.25 var(--font-display)}
+.brief-copy{font:600 var(--size-brief)/1.25 var(--font-ui);white-space:nowrap}
+.brief-source{justify-self:end;text-align:right;white-space:nowrap;color:#cbd3df;font:400 var(--size-outlet)/1.25 var(--font-ui)}
+.audit-footer{display:grid;gap:4px;padding:6px 12px 4px}
+.date-check{--slop-allow:redundant-border;display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;padding:4px 10px;border:2px solid #b91c1c;background:#fff7f4;font:400 var(--size-footer)/1.25 var(--font-ui)}
+.date-label{color:#b91c1c;font-weight:600}.date-copy b{color:#8e2424;font-weight:600}
+.sure{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font:400 var(--size-footer)/1.25 var(--font-ui)}
+.sure-title{font-weight:600}.legend-key{display:flex;align-items:center;gap:6px}.legend-key b{font:700 var(--size-footer)/1.25 var(--font-display)}
+.legend-square{display:block;width:23px;height:23px}.drawings{margin-left:auto;color:#39434e}
 </style>
 <style id="gesso-text-wrap">h1,h2,h3{text-wrap:balance}p,li,figcaption,blockquote{text-wrap:pretty}</style>
 <style id="gesso-font-smoothing">html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}</style>
 </head>
 <body>
-<main class="artboard" id="artboard" data-infographic-canvas data-edition-date="2026-12-05" data-timezone="UTC" aria-label="Thirty-seven world news stories for Saturday 5 December 2026">
+<main class="artboard" id="artboard" data-infographic-canvas data-edition-date="2026-12-05" data-timezone="UTC" aria-label="Thirty-three world news stories for Saturday 5 December 2026">
   <header class="masthead" data-band="1">
     <div><p class="weekday">SATURDAY · WORLD NEWS</p><h1 data-essential data-edition-date-text>5 December 2026</h1><p class="dek">Ukraine strikes · Pakistan mine siege · First US military execution since 1961</p></div>
-    <div class="edition-tally"><p class="tally-top" data-story-count="37">37 stories</p><p class="tally-middle">6 CONTINENTS · 13 PICTURED</p><p class="tally-bottom">ALL DATED 5 DEC · TIMES UTC</p></div>
+    <div class="edition-tally"><p class="tally-top" data-story-count="33">33 stories</p><p class="tally-middle">6 CONTINENTS · 13 PICTURED</p><p class="tally-bottom">ALL DATED 5 DEC · TIMES UTC</p></div>
   </header>
   <section class="numbers" id="numbers" data-band="2" aria-label="Day in numbers"></section>
   <section class="lead-grid" id="leads" data-band="3" aria-label="Three lead stories"></section>
   <section class="medium-grid" id="mediums" data-band="4" aria-label="Ten pictured reports"></section>
   <section class="integrated" data-band="5">
     <figure class="map-zone"><figcaption class="zone-title">WHERE IT HAPPENED</figcaption><p class="map-note">Pins 1–13 match pictured reports</p><div class="world-map" id="world-map"></div><p class="map-caption">8 = Beijing mission control<br>Inset separates Gulf pins · Natural Earth</p><div class="mini-timeline"><span><b>03:59</b> Asteroid touch</span><span><b>17:00</b> Polls close</span><span><b>06:50</b> Uganda crash</span><span><b>19:17</b> Execution</span></div></figure>
-    <section class="digest"><h2 class="digest-heading">ALSO ON SATURDAY 5 DECEMBER <span>24 more stories · square = how sure</span></h2><div class="brief-columns" id="briefs"></div></section>
+    <section class="digest"><h2 class="digest-heading">ALSO ON SATURDAY 5 DECEMBER <span>20 MORE STORIES · SQUARE = EVIDENCE</span></h2><div class="brief-columns" id="briefs"></div></section>
   </section>
   <footer class="audit-footer" data-band="6">
     <div class="date-check"><p class="date-label">DATE<br>CHECK</p><div class="date-copy"><p><b>Scope:</b> Sat 5 Dec, 00:00–24:00 UTC. No Sunday election winner or race result is claimed.</p><p><b>Left out:</b> browser crypto move, Papua toll, Stellantis backing &amp; Bolivia walkout (Fri 4 Dec); Dolly worm (Thu 26 Nov).</p><p><b>Carried over:</b> Naoero rule began Tue 1 Dec; Saturday story is expert criticism. Sources checked 6 Dec.</p></div></div>

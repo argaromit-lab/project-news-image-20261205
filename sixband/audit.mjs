@@ -24,7 +24,7 @@ try {
     const edition=window.NEWS_EDITION;
     const cards=[...document.querySelectorAll('article[data-story-id],p.brief[data-story-id]')];
     const ids=cards.map(card=>+card.dataset.storyId);
-    if(ids.length!==37||new Set(ids).size!==37||ids.some((id,i)=>id!==i+1))problems.push('Story numbering is not exactly 1–37');
+    if(ids.length!==33||edition.expectedStoryCount!==33||new Set(ids).size!==33||ids.some((id,i)=>id!==i+1))problems.push('Story numbering is not exactly 1–33');
     for(const story of edition.stories){
       const card=cards.find(card=>+card.dataset.storyId===story.id);
       if(!card){problems.push(`Missing story ${story.id}`);continue;}
@@ -82,14 +82,40 @@ try {
       if(![b.x,b.y,b.width,b.height,r.x,r.y].every(Number.isFinite))problems.push('Nonfinite SVG bounds');
       return {id:+el.dataset.pinLabel,bbox:{x:b.x,y:b.y,w:b.width,h:b.height},screen:r,scale:Math.hypot(matrix.a,matrix.b)};
     });
-    const fontChecks=[['Broadsheet',500],['Broadsheet',700],['DateSerif',700]].map(([family,weight])=>({family,weight,loaded:document.fonts.check(`${weight} 32px ${family}`)}));
+    const fontChecks=[['Inter',400],['Inter',600],['Inter',700],['Oswald',700],['Playfair Display',700]].map(([family,weight])=>({family,weight,loaded:document.fonts.check(`${weight} 32px "${family}"`)}));
     if(fontChecks.some(font=>!font.loaded))problems.push('Font not loaded');
+    const expectedFonts=[['h1,.lead h2,.medium h3','Playfair Display'],['.stat-value,.category,.story-no,.ribbon,.world-map text','Oswald'],['.summary,.detail,.why,.sources,.brief-copy,.brief-source,.date-check,.sure','Inter']];
+    for(const [selector,family] of expectedFonts)for(const element of document.querySelectorAll(selector))if(getComputedStyle(element).fontFamily.split(',')[0].replaceAll('"','').trim()!==family)problems.push(`Wrong font for ${selector}`);
+    const loadedFamilies=[...new Set([...document.fonts].filter(font=>font.status==='loaded').map(font=>font.family.replaceAll('"','')))];
+    if(loadedFamilies.length!==3)problems.push('Exactly three font families must be loaded');
+    const cardSpacing=[...document.querySelectorAll('article')].map(card=>({id:+card.dataset.storyId,bottomGap:rect(card).bottom-rect(card.querySelector('.sources')).bottom}));
+    if(cardSpacing.some(card=>card.bottomGap>10.5||card.bottomGap<7.5))problems.push('Source-to-card-bottom spacing is inconsistent');
+    const outletColumns=[...document.querySelectorAll('.brief-column')].map(column=>[...column.querySelectorAll('.brief-source')].map(rect));
+    if(outletColumns.some(column=>Math.max(...column.map(outlet=>outlet.right))-Math.min(...column.map(outlet=>outlet.right))>.5))problems.push('Brief outlets must align right in each column');
+    for(const brief of document.querySelectorAll('.brief'))if(rect(brief.querySelector('.brief-copy')).right>rect(brief.querySelector('.brief-source')).x-5)problems.push(`Brief text touches outlet ${brief.dataset.storyId}`);
     const bandBoxes=[...document.querySelectorAll('[data-band]')].map(el=>({band:el.dataset.band,...rect(el)}));
     if(bandBoxes.length!==6||Math.abs(bandBoxes.at(-1).bottom-2048)>.5)problems.push('Six-band canvas mismatch');
+    for(const band of document.querySelectorAll('[data-band]')){
+      const parent=rect(band),walker=document.createTreeWalker(band,NodeFilter.SHOW_TEXT);
+      while(walker.nextNode()){
+        const node=walker.currentNode,element=node.parentElement;
+        if(!node.textContent.trim()||element.closest('svg')||!element.getBoundingClientRect().width)continue;
+        const range=document.createRange();range.selectNodeContents(node);
+        const computed=getComputedStyle(element);
+        inkContext.font=`${computed.fontWeight} ${computed.fontSize} ${computed.fontFamily}`;
+        const ink=inkContext.measureText(node.textContent);
+        for(const r of range.getClientRects()){
+          const top=r.top+ink.fontBoundingBoxAscent-ink.actualBoundingBoxAscent;
+          const bottom=r.top+ink.fontBoundingBoxAscent+ink.actualBoundingBoxDescent;
+          if(r.left<parent.x-.6||r.right>parent.right+.6||top<parent.y-.6||bottom>parent.bottom+.6)problems.push(`Text crosses band ${band.dataset.band}: ${normalize(node.textContent)}`);
+        }
+      }
+    }
     const columns=[...document.querySelectorAll('.brief-column')].map(column=>column.children.length);
-    if(columns.join(',')!=='12,12')problems.push('Brief columns must each hold 12 stories');
+    if(columns.join(',')!=='10,10')problems.push('Brief columns must each hold 10 stories');
     if(document.querySelectorAll('.scene svg').length!==13)problems.push('Exactly 13 original scenes required');
-    return {problems,storyCount:ids.length,illustrationCount:document.querySelectorAll('.scene svg').length,continents:[...new Set(edition.stories.map(s=>s.continent))],columns,pins:labels.length,labelCollisions,svgBoxes,fontChecks,bandBoxes,fonts:[...document.fonts].map(font=>({family:font.family,status:font.status})),copySizes:{lead:31,medium:20,brief:18,support:14},statusScope:'Visible copy, source links and evidence colors checked against canonical ledger; no inferred editorial truth.'};
+    const exportSize=selector=>parseFloat(getComputedStyle(document.querySelector(selector)).fontSize)/2;
+    return {problems,storyCount:ids.length,illustrationCount:document.querySelectorAll('.scene svg').length,continents:[...new Set(edition.stories.map(s=>s.continent))],columns,pins:labels.length,labelCollisions,svgBoxes,fontChecks,bandBoxes,loadedFamilies,cardSpacing,outletColumns,fonts:[...document.fonts].map(font=>({family:font.family,status:font.status})),copySizes:{masthead:exportSize('h1'),lead:exportSize('.lead h2'),medium:exportSize('.medium h3'),summary:exportSize('.summary'),brief:exportSize('.brief-copy'),outlet:exportSize('.brief-source'),footer:exportSize('.date-check')},statusScope:'Visible copy, source links, evidence colors, font roles and spacing checked against canonical ledger; no inferred editorial truth.'};
   });
 } finally {await browser.close();}
 const image=fs.readFileSync('entry.png');
