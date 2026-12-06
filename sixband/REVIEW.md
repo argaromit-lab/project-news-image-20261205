@@ -1,8 +1,19 @@
 # Local rebuild review
 
-## Current local color trial
+## Current local map refinement
 
-Current PNG SHA-256: `c45dcf11eec0466ee657fa268b44ae4a1357ce7cdb1c3360eec6d9631d4828b3`;
+Current PNG SHA-256: `0d7064796a0b75780b175e8614abbfd1c0d73b7ec9efaed5a374eff71ffba3e3`;
+349,256 bytes. The world map and Middle East inset now use deep blue water,
+saturated gold land, dark coastlines and white locator leader lines. The
+thirteen pin coordinates, numbers and status colors are unchanged. Comparison
+of unquantized renders finds zero changed pixels outside the map. Technical
+gate, direct project audit and anti-slop check pass, with zero detected
+geometry issues and identical reload renders. Inspected 1024px and 512px PNGs.
+This remains local; the submitted b827974 artwork has not been replaced.
+
+## Black-digest trial at d0d8524
+
+Black-digest PNG SHA-256: `c45dcf11eec0466ee657fa268b44ae4a1357ce7cdb1c3360eec6d9631d4828b3`;
 345,779 bytes. Briefs 14–37 now use a near-black background, white report copy,
 gold numbers and light-gray source names. The four original evidence colors
 remain, with a light outline for separation from black. CSS contrast ratios
