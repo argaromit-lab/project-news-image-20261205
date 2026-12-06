@@ -11,6 +11,7 @@ const html=fs.readFileSync('index.html','utf8');
 const sha256=crypto.createHash('sha256').update(bytes).digest('hex');
 check('PNG signature',bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
 check('Official 1MiB cap',bytes.length<=1048576);
+check('Requested under 350KB cap',bytes.length<350000);
 check('1024 square RGB PNG',bytes.readUInt32BE(16)===1024&&bytes.readUInt32BE(20)===1024&&bytes[24]===8&&bytes[25]===2);
 const crc32=b=>{let c=0xffffffff;for(const value of b){c^=value;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return(c^0xffffffff)>>>0;};
 let offset=8,ended=false,idat=[];
@@ -24,8 +25,9 @@ while(offset<bytes.length){
 }
 check('PNG complete',ended&&offset===bytes.length);
 check('All RGB scanlines decompress',inflateSync(Buffer.concat(idat)).length===1024*(1+1024*3));
-check('16–18 sourced news reports',edition.stories.length>=16&&edition.stories.length<=18&&edition.expectedStoryCount===edition.stories.length&&edition.stories.every(s=>!s.isCalendar));
-check('Six leads, ten to twelve briefs',edition.stories.slice(0,6).every((s,i)=>s.id===i+1)&&edition.stories.slice(6).length>=10&&edition.stories.slice(6).length<=12);
+check('Exactly 22 sourced news reports',edition.stories.length===22&&edition.expectedStoryCount===22&&edition.stories.every(s=>!s.isCalendar));
+check('Six leads and sixteen briefs',edition.stories.slice(0,6).every((s,i)=>s.id===i+1)&&edition.stories.slice(6).length===16);
+check('Masthead and section counts agree',html.includes('22 SOURCED STORIES')&&html.includes('16 MORE SOURCED STORIES'));
 check('Unique story and source IDs',new Set(edition.stories.map(s=>s.id)).size===edition.stories.length&&new Set(edition.sources.map(s=>s.id)).size===edition.sources.length);
 check('Every story has a source URL, evidence and date rationale',edition.stories.every(s=>/^https:\/\//.test(s.source.url)&&s.source.evidence.length>20&&s.inclusionReason.length>20));
 check('No publication timestamp is after cutoff',edition.sources.every(s=>!s.publishedUtc||s.publishedUtc<=edition.cutoffUtc));
@@ -43,7 +45,7 @@ check('Natural Earth dataset and projection retained',/Natural Earth/.test(html)
 const render=JSON.parse(fs.readFileSync('artifacts/news-qa/render-report.json','utf8'));
 const a=render.audit;
 check('All five local font faces pass, including actual Bold',a.fontChecks.length===5&&a.fontChecks.every(f=>f.loaded)&&a.fontFaces.length===5&&a.fontFaces.every(f=>f.status==='loaded')&&a.fontFaces.some(f=>f.family==='BarlowCondensed'&&f.weight==='700'));
-check('Minimum 18px applies to SVG and HTML text',a.minFinalTextPx>=18&&a.essentialMinFinalTextPx>=18);
+check('Requested 17.5px outlet floor; essential headlines remain at least 18px',a.minFinalTextPx>=17.5&&a.essentialMinFinalTextPx>=18);
 check('Zero browser or network errors',render.errors.length===0);
 check('Zero clipped text',a.clipped.length===0);
 check('Zero container overflow',a.overflows.length===0);
@@ -51,10 +53,16 @@ check('Every principal layout element remains inside the fixed artboard',a.outsi
 check('Zero measured text overlaps',a.overlaps.length===0);
 check('Six illustrated scenes and one map have SVG bounds',a.svgCount===7&&a.svgBoundsValid);
 check('Six numbered map labels fit and remain separate',a.mapMarkerCount===6&&a.clippedPins.length===0&&a.pinOverlaps.length===0);
+check('Sixteen white r=4 dots map the sixteen briefs',a.mapDots.length===16&&a.mapDots.every(dot=>dot.r===4&&dot.fill==='rgb(255, 255, 255)'&&dot.inside)&&new Set(a.mapDots.map(dot=>dot.storyId)).size===16);
+const ledger=JSON.parse(fs.readFileSync('sources.json','utf8'));
+check('Every map dot matches its ledger projection',a.mapDots.every(dot=>{const p=ledger.map.dots.find(p=>p.storyId===dot.storyId);return p&&Math.abs(dot.x-p.x)<.001&&Math.abs(dot.y-p.y)<.001;}));
+check('Card one caption uses the requested wording',original(1).caption.endsWith('five hurt in strike.')&&html.includes('five hurt in strike.')&&!html.includes('five hurt at tree.'));
+check('Four restored briefs have re-read source evidence', [14,15,20,36].every(id=>original(id).source.verification?.excerpt.length>20));
 check('Six feature numbers match display order',a.storyNumbers.length===6&&a.storyNumbers.every((n,i)=>n===i+1));
-check('Full brief copy fits without ellipses',a.briefRows.length===edition.stories.length-6&&a.briefRows.every(row=>!row.headlineOverflow&&!row.ellipsis&&row.sourceGap>=9));
-check('Brief headlines are 26–28px Bold',a.briefRows.every(row=>row.finalFontPx>=26&&row.finalFontPx<=28&&row.fontWeight===700));
-check('Five to six rows per column',[0,1].every(column=>{const count=a.briefRows.filter(r=>r.column===column).length;return count>=5&&count<=6;}));
+check('Full brief copy fits with at least 14px final outlet separation',a.briefRows.length===16&&a.briefRows.every(row=>!row.headlineOverflow&&!row.ellipsis&&row.sourceGap>=27.9&&row.inkSourceGap>=27.9&&row.headlineMarginRight===28));
+check('Brief headlines are exactly 22.5px Bold',a.briefRows.every(row=>row.finalFontPx===22.5&&row.fontWeight===700));
+check('Brief outlets are exactly 17.5px',a.briefRows.every(row=>row.sourceFinalFontPx===17.5));
+check('Eight rows per column',[0,1].every(column=>a.briefRows.filter(r=>r.column===column).length===8));
 check('Brief text binds to the canonical display headline',a.briefRows.every(row=>row.headline===edition.stories.find(s=>s.id===row.story).displayHeadline));
 check('Sources align at right in each column',[0,1].every(column=>{const rights=a.briefRows.filter(row=>row.column===column).map(row=>row.sourceRight);return Math.max(...rights)-Math.min(...rights)<=.5;}));
 check('Six complete two-line 32px lead headlines',a.featureHeadlines.length===6&&a.featureHeadlines.every(h=>h.lines===2&&h.textFits&&h.finalFontPx===32&&h.gapToCaption>=0));
@@ -65,7 +73,7 @@ check('All sources retain exact operational link attributes',a.sourceLinks.lengt
 check('Render evidence matches exported bytes',render.sha256===sha256);
 check('One-line 22px Bold DATE CHECK',a.dateCheck.fontPx===22&&a.dateCheck.weight===700&&a.dateCheck.lines===1);
 check('Redundant long outlet footer removed',!a.dateCheck.hasPublisherLine&&!html.includes('class="publisher-key"'));
-const limitations=['Larger brief headlines improve scan size at 300px; 18px sources still scale to 5.27px and need the 1024px image for full reading.','Source-content truth and official ranking are not established by these technical checks.'];
-const report={status:'PASS',sha256,bytes:bytes.length,checks,scope:'PNG integrity, 16–18-report ledger, larger brief/footer type, visible copy/source bindings and measured layout',limitations};
+const limitations=['The user-requested 17.5px outlet text is an explicit exception to the previous 18px minimum; full-text reading requires the 1024px image.','Four restored briefs were re-read; unchanged reports retain the prior source ledger. Technical checks do not establish all news truth or official ranking.'];
+const report={status:'PASS',sha256,bytes:bytes.length,checks,scope:'PNG integrity, 22-report ledger, eight briefs per column, requested typography, source/map bindings and measured layout',limitations};
 fs.writeFileSync('artifacts/news-qa/validation.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify({status:report.status,checks:checks.length,sha256,bytes:bytes.length,limitations},null,2));

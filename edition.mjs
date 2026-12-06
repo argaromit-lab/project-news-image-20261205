@@ -116,7 +116,7 @@ export const edition = {
   schemaVersion: 1, kind: 'news', title:'Saturday, 5 December 2026 · world news', date: '2026-12-05', timezone: 'UTC',
   window: { startUtc: '2026-12-05T00:00:00Z', endUtc: '2026-12-06T00:00:00Z' },
   cutoffUtc: '2026-12-05T17:33:24Z', expectedStoryCount: rows.length,
-  output: { width: 1024, height: 1024, minTextPx: 18 },
+  output: { width: 1024, height: 1024, minTextPx: 17.5 },
   editorialNote: 'Thirty-six dated reports: six illustrated leads and thirty sourced briefs. Publication times remain explicit only when established by the source.',
   sources: [], facts: [], assertions: [],
   stories: rows.map(r => ({
@@ -175,14 +175,14 @@ for(const[id,storyId,value,unit,scope]of extraFacts){
 
 // The five-zone edition prioritizes legibility over the previous 36-item quota.
 // Stable source/story IDs keep the evidence trail intact across revisions.
-const selectedIds=[1,2,3,4,5,6,7,8,9,10,12,13,17,21,24,29,30,34];
+const selectedIds=[1,2,3,4,5,6,7,8,9,10,12,13,14,15,17,20,21,24,29,30,34,36];
 edition.stories=edition.stories.filter(s=>selectedIds.includes(s.id));
 edition.sources=edition.stories.map(s=>s.source);
 edition.facts=edition.facts.filter(f=>f.sourceIds.every(id=>edition.sources.some(s=>s.id===id)));
 edition.expectedStoryCount=edition.stories.length;
-edition.editorialNote='Eighteen sourced reports: six illustrated leads with editorial context and twelve briefs. Publication timestamps are not event timestamps. Context is explanatory editorial framing, not independent corroboration. The shorter lower deck prioritizes larger type; omitted reports are an editorial selection, not factual retractions.';
+edition.editorialNote='Twenty-two sourced reports: six illustrated leads with editorial context and sixteen briefs in two columns of eight. Publication timestamps are not event timestamps. Context is explanatory editorial framing, not independent corroboration. The four restored briefs retain source provenance and explicit date qualifications.';
 const leadCopy={
-  1:{lines:['Ukraine strikes','kill at least 12'],caption:'Officials: 12 dead nationwide; five hurt at tree.',context:'Public holiday crowds face wartime risk.'},
+  1:{lines:['Ukraine strikes','kill at least 12'],caption:'Officials: 12 dead nationwide; five hurt in strike.',context:'Public holiday crowds face wartime risk.'},
   2:{lines:['Hostages killed','at Reko Diq mine'],caption:'Pakistan: eight hostages dead; gunmen killed.',context:'Mine security is an investment risk.'},
   3:{lines:['Barrow seeks','a third term'],caption:'Seven candidates; marbles; result pending.',context:'The vote decides who leads The Gambia next.'},
   4:{lines:['Tunnel fire','kills 26'],caption:'CCTV: 26 dead; blaze began Friday local time.',context:'The inquiry puts tunnel evacuation in focus.'},
@@ -193,13 +193,39 @@ const shortBriefs={
   7:'SpiceJet halts flights',8:'Waltz named press chief',9:'Hadjar takes first pole',
   10:'KZN: waves warning',12:'Sixers win WBBL title',13:'Hasan execution planned',
   17:'Mercosur talks to resume',21:'Nigeria toll: 30 reported',24:'NZ recount backs Labour',
-  29:'Machado convoy stoned',30:'Italy medics protest',34:'Plastics talks stall'
+  14:'Copenhagen opens KAI',15:'Douglass breaks swim record',20:'Albanese to join G20 dinner',
+  29:'Machado convoy stoned',30:'Italy medics protest',34:'Plastics talks stall',36:'Vannes protest: tear gas used'
 };
 for(const s of edition.stories){
   if(leadCopy[s.id])Object.assign(s,{headlineLines:leadCopy[s.id].lines,caption:leadCopy[s.id].caption,context:leadCopy[s.id].context});
   if(shortBriefs[s.id])s.displayHeadline=shortBriefs[s.id];
   delete s.mapExclusionReason;
   if(!s.location)s.mapExclusionReason='Worldwide company announcement; no unique incident point.';
+}
+// Re-read accessible publisher and primary-source evidence for the four restored briefs.
+// A corroborating wire reprint is not a second independent report.
+const verification={
+  14:{url:'https://nordeafonden.dk/about-nordea-fonden/new-waterfront-landmark-opens-in-copenhagen',excerpt:'KAI opens for the public on 5 December 2026.',basis:'event date; primary project partner confirms the opening date',independence:'Primary project partner; corroborates the opening date and ten pools, not an independent observation of the ceremony.'},
+  15:{url:'https://www.10tv.com/article/syndication/associatedpress/kate-douglass-shines-as-swimmers-make-it-27-world-records-set-at-short-course-championships/616-bb434683-f27e-4ca2-a642-7b3468c91620',excerpt:'Hours later, she lowered the time to 22.65 in the semifinals.',basis:'AP report published 5 December 2026 at 10:10 EST = 15:10 UTC',independence:'Same AP report in syndication; one underlying source.'},
+  20:{url:guardian+'/australia-news/2026/dec/05/anthony-albanese-visit-mar-a-lago-first-time-donald-trump-relocates-g20-dinner-ntwnfb',excerpt:'Albanese will be in attendance at the dinner, a spokesperson confirmed.',basis:'Publication 5 December 2026 at 04:23 GMT; the dinner remains a future event on 14 December',independence:'Guardian report citing a spokesperson; no completed visit is asserted.'},
+  36:{url:'https://www.thelocal.fr/20261205/france-protesters-rally-against-banquets-they-view-as-far-right-events',excerpt:'They activated a water cannon and fired tear gas grenades before charging protesters',basis:'AFP reporter describes Saturday events; The Local displays 5 December 2026 CET',independence:'AFP reporting hosted by The Local; one underlying source.'}
+};
+for(const s of edition.stories){
+  if(!verification[s.id])continue;
+  s.source.verification={...verification[s.id],accessedUtc:'2026-12-06T01:03:39.536Z'};
+  s.source.accessedUtc='2026-12-06T01:03:39.536Z';
+  if(s.id===14){
+    // Use the accessible primary source without inventing its publication instant.
+    s.sourceLabel='Nordea-fonden';s.source.name='Nordea-fonden';
+    s.source.url=verification[14].url;s.source.publishedUtc=null;s.source.publishedDate=null;
+    s.publishedUtc=undefined;s.utcBasis='unknown';s.status='official';s.certainty='reported';
+    s.caption='KAI opens to the public; ten indoor and outdoor pools.';
+    s.inclusionReason='The opening is dated 5 December by the project partner; no exact event instant is supplied.';
+    s.source.evidence=s.inclusionReason;
+  }
+  if(s.id===15){s.source.url=verification[15].url;s.source.publishedUtc='2026-12-05T15:10:00Z';s.publishedUtc=s.source.publishedUtc;}
+  if(s.id===36){s.source.url=verification[36].url;s.source.name='AFP / The Local';s.sourceLabel='AFP / The Local';s.caption='Police use water cannon and tear gas at a Vannes protest.';}
+  s.factIds=[...new Set(s.factIds)];
 }
 edition.timeline=[
   {time:'00:00',label:'Edition opens',basis:'edition-window',utc:edition.window.startUtc},
