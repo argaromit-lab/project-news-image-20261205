@@ -172,3 +172,45 @@ for(const[id,storyId,value,unit,scope]of extraFacts){
   const story=edition.stories.find(s=>s.id===storyId);story.factIds.push(id);
   edition.facts.push({id,key:id,scope,unit,value,display:String(value),certainty:story.status==='confirmed'?'verified':'reported',asOfUtc:edition.cutoffUtc,sourceIds:[story.source.id]});
 }
+
+// The five-zone edition prioritizes legibility over the previous 36-item quota.
+// Stable source/story IDs keep the evidence trail intact across revisions.
+const selectedIds=[1,2,3,4,5,6,7,8,9,10,12,13,17,19,21,23,24,27,29,30,32,33,34,36];
+edition.stories=edition.stories.filter(s=>selectedIds.includes(s.id));
+edition.sources=edition.stories.map(s=>s.source);
+edition.facts=edition.facts.filter(f=>f.sourceIds.every(id=>edition.sources.some(s=>s.id===id)));
+edition.expectedStoryCount=edition.stories.length;
+edition.editorialNote='Twenty-four sourced reports: six illustrated leads with editorial context and eighteen briefs. Publication timestamps are not event timestamps. Context is explanatory editorial framing, not independent corroboration.';
+const leadCopy={
+  1:{lines:['Ukraine strikes','kill at least 12'],caption:'Officials: 12 dead nationwide; five hurt at tree.',context:'Public holiday crowds face wartime risk.'},
+  2:{lines:['Hostages killed','at Reko Diq mine'],caption:'Pakistan: eight hostages dead; gunmen killed.',context:'Mine security is an investment risk.'},
+  3:{lines:['Barrow seeks','a third term'],caption:'Seven candidates; marbles; result pending.',context:'The vote decides who leads The Gambia next.'},
+  4:{lines:['Tunnel fire','kills 26'],caption:'CCTV: 26 dead; blaze began Friday local time.',context:'The inquiry puts tunnel evacuation in focus.'},
+  5:{lines:['Iran sets terms','for talks'],caption:'Araghchi: US must move next; no new accord.',context:'No new accord closes the diplomatic gap.'},
+  6:{lines:['MI6 warns of','AI peril'],caption:'MI6 chief urges AI and cyber safeguards.',context:'The warning links AI to national security.'}
+};
+const shortBriefs={
+  7:'SpiceJet pauses flights',8:'Waltz named US press chief',9:'Hadjar takes first F1 pole',
+  10:'KZN coast: waves warning',12:'Sixers win WBBL title',13:'Hasan: execution due 19:00 UTC',
+  17:'Korea–Mercosur talks restart',19:'Saudi Arabia blames Houthis',21:'Nigeria attacks: 30+ dead',
+  23:'Binance pledges security fund',24:'NZ recount: Labour wins',27:'Iceland reaches Women’s WC',
+  29:'Stones hit Machado convoy',30:'Italy health workers protest',32:'Tanker hit off Fujairah',
+  33:'Nepal flood survivors await aid',34:'Plastic treaty talks deadlocked',36:'Vannes protest: tear gas used'
+};
+for(const s of edition.stories){
+  if(leadCopy[s.id])Object.assign(s,{headlineLines:leadCopy[s.id].lines,caption:leadCopy[s.id].caption,context:leadCopy[s.id].context});
+  if(shortBriefs[s.id])s.displayHeadline=shortBriefs[s.id];
+  delete s.mapExclusionReason;
+  if(!s.location)s.mapExclusionReason='Worldwide company announcement; no unique incident point.';
+}
+edition.timeline=[
+  {time:'00:00',label:'Edition opens',basis:'edition-window',utc:edition.window.startUtc},
+  ...[2,3,5,1].map(id=>{const s=edition.stories.find(s=>s.id===id);return{time:s.publishedUtc.slice(11,16),label:({2:'Pakistan',3:'Gambia',5:'Doha',1:'Ukraine'})[id],basis:'publication',storyId:id,utc:s.publishedUtc};}),
+  {time:'17:33',label:'Cutoff',basis:'edition-cutoff',utc:edition.cutoffUtc}
+];
+// Consecutive display numbers, with provenance IDs preserved separately.
+// Source IDs stay stable so earlier source evidence remains traceable.
+for(const [index,s] of edition.stories.entries()){
+  s.ledgerId=s.id;
+  s.id=index+1;
+}
